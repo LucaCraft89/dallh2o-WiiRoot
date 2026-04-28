@@ -1,0 +1,837 @@
+/* settings */
+
+.settings {
+  background-color: black;
+  background-image: url(../images/settings-main-bg.png);
+  width: 100vw;
+  height: 100vh;
+}
+
+.settings-header {
+  background-color: black;
+  background: url(../images/settings-topbar.png);
+  height: 16vh;
+  width: 100vw;
+  background-size: 15px 100%;
+  padding: 0;
+  margin: 0;
+  position: relative;
+  top: -16vh;
+  transition: 300ms ease;
+}
+
+.settings-header.animate {
+  top: 0;
+}
+
+.settings-main .settings-header:after {
+  position: absolute;
+  background-image: url(../images/logo-white.svg);
+  width: 10vh;
+  height: 4.5vh;
+  content: "";
+  background-size: 100% 100%;
+  bottom: 2vh;
+  right: 12vw;
+  display: block;
+}
+
+.settings-footer {
+  background-color: black;
+  background: url(../images/settings-bottombar.png);
+  height: 21vh;
+  width: 100vw;
+  background-size: 8px 100%;
+  padding: 0;
+  margin: 0;
+  position: relative;
+  bottom: -21vh;
+  transition: 300ms ease;
+}
+
+.settings-footer.animate {
+  bottom: 0;
+}
+
+.settings-navcontainer {
+  position: absolute;
+  /*top: 20%;*/
+  top: -100vh;
+  opacity: 0;
+  margin-left: auto;
+  margin-right: auto;
+  left: calc(50% - 60vh);
+  transition: top 300ms;
+}
+
+.settings-navcontainer.animate {
+  top: 20%;
+  opacity: 1;
+}
+
+.settings-content {
+  height: calc(100vh - 37vh);
+  overflow-x: hidden;
+  overflow-y: auto;
+  position: relative;
+}
+
+.settings-navbtn {
+  width: 50vh;
+  height: 38vh;
+  background-image: url(../images/settings-main-nav.png);
+  background-color: initial;
+  background-size: 100% 100%;
+  display: inline-block;
+  position: relative;
+  transition: 300ms;
+}
+
+.settings-navbtn:hover {
+  transform: scale(1.1);
+}
+
+.settings-navbtn.left {
+  margin-right: 10vh;
+}
+.settings-navbtn.right {
+  margin-left: 10vh;
+}
+
+.settings-navbtn span.label {
+  position: absolute;
+  display: block;
+  bottom: 1vh;
+  height: 10vh;
+  line-height: 10vh;
+  color: #909090;
+  font-size: 3.8vh;
+  font-family: "WiiContb", sans-serif;
+  width: 100%;
+  box-sizing: border-box;
+  text-align: center;
+  letter-spacing: -1px;
+}
+
+.settings-navbtn.settings .icon {
+  background-image: url(../images/settings-icon.png);
+  width: 20vh;
+  height: 20vh;
+  background-size: 100% 100%;
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 5vh;
+}
+
+.settings-navbtn.info .icon {
+  background-image: url(../images/info-icon.png);
+  width: 20vh;
+  height: 20vh;
+  background-size: 100% 100%;
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 5vh;
+}
+
+.settings-footer .back {
+  position: absolute;
+  background-image: url(../images/settings-back.png);
+  width: 30vh;
+  height: 8vh;
+  content: "";
+  background-size: 100% 100%;
+  top: 6vh;
+  left: 12vw;
+  display: block;
+  transition: 150ms;
+}
+
+.settings-footer .back:hover {
+  transform: scale(1.1);
+}
+
+.settings-main-dsi {
+  --dsi-bg-start: #0f2f4a;
+  --dsi-bg-end: #1c5f8e;
+  --dsi-accent: #48b8f0;
+  --dsi-accent-dark: #1d83c0;
+  background:
+    radial-gradient(
+      circle at 14% 12%,
+      rgba(255, 255, 255, 0.24) 0%,
+      rgba(255, 255, 255, 0) 40%
+    ),
+    linear-gradient(155deg, var(--dsi-bg-start) 0%, var(--dsi-bg-end) 100%);
+}
+
+.settings-main-dsi.dsi-theme-sunset {
+  --dsi-bg-start: #5a2945;
+  --dsi-bg-end: #cd6d3c;
+  --dsi-accent: #ffb074;
+  --dsi-accent-dark: #e0883f;
+}
+
+.settings-main-dsi.dsi-theme-lime {
+  --dsi-bg-start: #214d56;
+  --dsi-bg-end: #62b36e;
+  --dsi-accent: #c8f787;
+  --dsi-accent-dark: #8fcd56;
+}
+
+.settings-main-dsi .settings-header {
+  background: linear-gradient(
+    180deg,
+    rgba(7, 20, 32, 0.66),
+    rgba(7, 20, 32, 0)
+  );
+}
+
+.settings-main-badge {
+  position: absolute;
+  right: 5vw;
+  bottom: 2vh;
+  font-family: "WiiContb", sans-serif;
+  color: rgba(237, 248, 255, 0.9);
+  letter-spacing: 0.07em;
+  font-size: clamp(16px, 2.2vh, 24px);
+  text-transform: uppercase;
+}
+
+.settings-main-dsi .settings-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.settings-main-dsi .settings-navcontainer {
+  position: relative;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%) scale(0.96);
+  width: min(1120px, 94vw);
+  opacity: 0;
+  transition:
+    transform 300ms ease,
+    opacity 300ms ease;
+}
+
+.settings-main-dsi .settings-navcontainer.animate {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+}
+
+.dsi-settings-launcher {
+  background: linear-gradient(180deg, #fafdff 0%, #e6f5ff 100%);
+  border-radius: 34px;
+  border: 4px solid #87c1de;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 22px 32px rgba(3, 14, 24, 0.34);
+  padding: clamp(18px, 3vh, 28px);
+  position: relative;
+  overflow: hidden;
+}
+
+.dsi-orb {
+  position: absolute;
+  right: -40px;
+  top: -48px;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 30%,
+    #ffffff 0%,
+    var(--dsi-accent) 40%,
+    var(--dsi-accent-dark) 100%
+  );
+  opacity: 0.8;
+  animation: dsi-orb-float 3.3s ease-in-out infinite;
+}
+
+.dsi-title {
+  margin: 0;
+  font-family: "WiiContb", sans-serif;
+  color: #173f5b;
+  font-size: clamp(34px, 4.4vh, 48px);
+}
+
+.dsi-subtitle {
+  margin: 4px 0 16px;
+  color: #3b6485;
+  font-size: clamp(15px, 2vh, 22px);
+  max-width: 70ch;
+}
+
+.dsi-tile-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.dsi-tile {
+  border-radius: 24px;
+  border: 2px solid #8cc6e3;
+  background:
+    radial-gradient(
+      circle at 82% 12%,
+      rgba(255, 255, 255, 0.52) 0%,
+      rgba(255, 255, 255, 0) 50%
+    ),
+    linear-gradient(170deg, #ffffff 0%, #d9effd 100%);
+  color: #1d4461;
+  min-height: 168px;
+  text-decoration: none;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.94),
+    0 10px 18px rgba(12, 48, 74, 0.18);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease,
+    border-color 160ms ease;
+}
+
+.dsi-tile:hover {
+  transform: translateY(-3px) scale(1.01);
+  border-color: #58addd;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    0 14px 20px rgba(12, 48, 74, 0.24);
+}
+
+.dsi-tile-kicker {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 12px;
+  color: #5e88ab;
+}
+
+.dsi-tile strong {
+  font-family: "WiiContb", sans-serif;
+  font-size: clamp(25px, 3.4vh, 34px);
+  line-height: 1;
+}
+
+.dsi-tile-copy {
+  font-size: clamp(13px, 1.8vh, 18px);
+  color: #496d8a;
+  line-height: 1.35;
+}
+
+.dsi-tile-fun {
+  cursor: pointer;
+}
+
+.settings-main-dsi.dsi-party .dsi-tile {
+  animation: dsi-tile-pulse 420ms ease;
+}
+
+@keyframes dsi-orb-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(8px);
+  }
+}
+
+@keyframes dsi-tile-pulse {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-4px) scale(1.03);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+.settings-credits .settings-content {
+  padding: 28px 0 18px;
+  box-sizing: border-box;
+}
+
+.credits-navcontainer {
+  width: min(1160px, 92vw);
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.credits-card {
+  background: linear-gradient(180deg, #ffffff 0%, #eef3f8 100%);
+  border-radius: 26px;
+  border: 4px solid #d9e5f2;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 18px 30px rgba(9, 26, 43, 0.22);
+  padding: 26px 26px 22px;
+  color: #1f2a36;
+}
+
+.credits-card h2 {
+  margin: 0 0 14px;
+  font-family: "WiiContb", sans-serif;
+  font-size: clamp(30px, 3.2vh, 38px);
+  color: #2b4056;
+}
+
+.credits-card p {
+  margin: 0 0 10px;
+  line-height: 1.45;
+  font-size: clamp(15px, 1.8vh, 19px);
+}
+
+.credits-profile-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.credits-avatar {
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  border: 3px solid #c3d6ec;
+  object-fit: cover;
+  box-shadow: 0 8px 16px rgba(36, 57, 79, 0.2);
+}
+
+.credits-name {
+  margin: 0 0 4px;
+  font-family: "WiiContb", sans-serif;
+  font-size: clamp(24px, 2.8vh, 32px);
+  color: #1f3d5f;
+}
+
+.credits-detail {
+  margin: 0;
+  color: #4d6174;
+}
+
+.credits-link-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 10px 20px;
+  border-radius: 32px;
+  background: linear-gradient(180deg, #7dc9ff 0%, #3a9ce5 100%);
+  border: 2px solid #2f8ccf;
+  color: #ffffff;
+  font-family: "WiiContb", sans-serif;
+  font-size: 24px;
+  text-decoration: none;
+  transition: transform 150ms ease;
+}
+
+.credits-link-btn:hover {
+  transform: scale(1.05);
+}
+
+.attribution-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.attribution-card::after {
+  content: "";
+  position: absolute;
+  right: -34px;
+  bottom: -34px;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(74, 158, 222, 0.26) 0%,
+    rgba(74, 158, 222, 0) 70%
+  );
+  pointer-events: none;
+}
+
+.credits-inline-link {
+  color: #136bb8;
+  text-decoration: none;
+  font-family: "WiiContb", sans-serif;
+}
+
+.credits-inline-link:hover {
+  text-decoration: underline;
+}
+
+.licenses-view {
+  color: #000000;
+  background: #ffffff;
+  min-height: 100%;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.settings-lab .settings-content {
+  padding: 24px 0 18px;
+  box-sizing: border-box;
+}
+
+.settings-lab-grid {
+  width: min(1180px, 94vw);
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.settings-lab-card {
+  background: linear-gradient(180deg, #fdfefe 0%, #e6eef6 100%);
+  border: 4px solid #d2e1ef;
+  border-radius: 24px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 14px 24px rgba(8, 21, 34, 0.2);
+  padding: 18px 20px;
+  color: #20303f;
+  position: relative;
+  overflow: hidden;
+}
+
+.settings-lab-card h2 {
+  margin: 0 0 8px;
+  color: #2c4560;
+  font-family: "WiiContb", sans-serif;
+  font-size: clamp(26px, 2.6vh, 34px);
+}
+
+.card-copy {
+  margin: 0 0 12px;
+  color: #465d73;
+  line-height: 1.4;
+  font-size: clamp(14px, 1.7vh, 18px);
+}
+
+.sensor-group {
+  margin-top: 12px;
+}
+
+.sensor-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-family: "WiiContb", sans-serif;
+  color: #38536d;
+}
+
+.pointer-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  border-radius: 24px;
+  border: 2px solid #8fbfe3;
+  background: #f7fbff;
+  color: #2a5a7f;
+  font-family: "WiiContb", sans-serif;
+  font-size: 19px;
+  padding: 8px 14px;
+}
+
+.pointer-toggle-btn.active {
+  border-color: #2f99df;
+  background: linear-gradient(180deg, #8ad2ff 0%, #56aee8 100%);
+  color: #ffffff;
+}
+
+.sensor-range {
+  width: 100%;
+  accent-color: #2f9de7;
+}
+
+.sensor-value {
+  display: inline-flex;
+  margin-top: 4px;
+  padding: 3px 10px;
+  border-radius: 14px;
+  background: #ecf7ff;
+  border: 1px solid #bfdff8;
+  color: #285a84;
+  font-family: "WiiContb", sans-serif;
+}
+
+.weather-pills {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.weather-pill {
+  border: 2px solid #8fbfe3;
+  background: #f6fbff;
+  color: #2d5678;
+  border-radius: 20px;
+  padding: 7px 12px;
+  font-family: "WiiContb", sans-serif;
+}
+
+.weather-pill.active {
+  border-color: #2f99df;
+  background: linear-gradient(180deg, #8ad2ff 0%, #56aee8 100%);
+  color: #ffffff;
+}
+
+.theme-orb {
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 30% 30%,
+    #ffffff 0%,
+    #77c2ee 35%,
+    #2d6ea4 100%
+  );
+  box-shadow:
+    inset -12px -12px 26px rgba(10, 48, 78, 0.28),
+    0 12px 24px rgba(30, 73, 108, 0.26);
+  animation: orb-float 2.8s ease-in-out infinite;
+}
+
+.forecast-start {
+  margin-top: 14px;
+  border-radius: 22px;
+  border: 2px solid #2a8acc;
+  background: linear-gradient(180deg, #79c8ff 0%, #439fdf 100%);
+  color: #ffffff;
+  font-family: "WiiContb", sans-serif;
+  font-size: 20px;
+  padding: 8px 16px;
+}
+
+.rain-note {
+  margin-top: 10px;
+  margin-bottom: 0;
+}
+
+.disc-bay {
+  margin-top: 8px;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #dee6ef 0%, #8a9eb1 72%, #5a6f82 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 5px 10px rgba(255, 255, 255, 0.65);
+}
+
+.disc-core {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: conic-gradient(
+    #fdfefe 0deg,
+    #d8e8f6 60deg,
+    #98bad6 150deg,
+    #d8e8f6 220deg,
+    #fdfefe 360deg
+  );
+  border: 2px solid #d8e3ec;
+  animation: disc-spin-slow 6s linear infinite;
+}
+
+.disc-action {
+  margin-top: 14px;
+  border-radius: 22px;
+  border: 2px solid #2a8acc;
+  background: linear-gradient(180deg, #79c8ff 0%, #439fdf 100%);
+  color: #ffffff;
+  font-family: "WiiContb", sans-serif;
+  font-size: 20px;
+  padding: 8px 16px;
+}
+
+.settings-lab-card.spin-up .disc-core {
+  animation-duration: 0.7s;
+}
+
+.settings-lab.theme-cloudy .theme-orb {
+  background: radial-gradient(
+    circle at 30% 30%,
+    #ffffff 0%,
+    #b9c5d1 48%,
+    #7d8fa2 100%
+  );
+}
+
+.settings-lab.theme-aurora .theme-orb {
+  background: radial-gradient(
+    circle at 30% 30%,
+    #d6ffe4 0%,
+    #8aefdb 35%,
+    #3d7fb8 100%
+  );
+}
+
+@keyframes orb-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes disc-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.load-error-view {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.load-error-panel {
+  max-width: 640px;
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 24px;
+  color: #111111;
+  text-align: center;
+}
+
+.load-error-panel h2 {
+  margin: 0 0 10px;
+}
+
+.load-error-panel p {
+  margin: 0;
+  line-height: 1.4;
+}
+
+@media only screen and (max-width: 900px), (pointer: coarse) {
+  .settings-content {
+    height: auto;
+    overflow: visible;
+    padding: 20px 16px 40px;
+    box-sizing: border-box;
+  }
+
+  .settings-navcontainer {
+    position: static;
+    left: auto;
+    transform: none;
+    top: auto;
+    opacity: 1;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin: 0 auto;
+  }
+
+  .settings-main-dsi .settings-navcontainer,
+  .settings-main-dsi .settings-navcontainer.animate {
+    left: auto;
+    transform: none;
+    width: min(100%, 560px);
+  }
+
+  .dsi-settings-launcher {
+    border-radius: 24px;
+    padding: 14px;
+  }
+
+  .dsi-tile-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dsi-tile {
+    min-height: 132px;
+  }
+
+  .settings-navcontainer.animate {
+    top: auto;
+  }
+
+  .credits-navcontainer {
+    width: min(100%, 500px);
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .settings-lab-grid {
+    width: min(100%, 500px);
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .settings-lab-card {
+    border-radius: 18px;
+    padding: 15px 14px;
+  }
+
+  .weather-pills {
+    flex-wrap: wrap;
+  }
+
+  .disc-action {
+    width: 100%;
+    font-size: 18px;
+  }
+
+  .pointer-toggle-btn,
+  .forecast-start {
+    width: 100%;
+    font-size: 18px;
+  }
+
+  .credits-card {
+    border-radius: 20px;
+    padding: 18px 16px;
+  }
+
+  .credits-profile-row {
+    align-items: flex-start;
+  }
+
+  .credits-avatar {
+    width: 74px;
+    height: 74px;
+  }
+
+  .credits-link-btn {
+    width: 100%;
+    font-size: 20px;
+  }
+
+  .settings-navbtn {
+    width: min(100%, 420px);
+    height: 240px;
+    margin: 0 auto !important;
+  }
+
+  .settings-footer {
+    position: static;
+    height: auto;
+    min-height: 0;
+  }
+
+  .settings-footer .back {
+    position: static;
+    margin: 0 auto 24px;
+  }
+}

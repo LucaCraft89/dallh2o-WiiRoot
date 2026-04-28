@@ -1,0 +1,172 @@
+<div class="settings settings-lab">
+  <div class="settings-header"></div>
+
+  <div class="settings-content">
+    <div class="settings-navcontainer settings-lab-grid">
+      <div class="settings-lab-card card-sensor">
+        <h2>Wii Pointer Lab</h2>
+        <p class="card-copy">
+          Tune your virtual sensor bar to get that living-room Wii cursor feel.
+        </p>
+
+        <div class="sensor-group">
+          <label>Enhanced Pointer Mode</label>
+          <button
+            id="pointer-enhance-toggle"
+            class="pointer-toggle-btn js-hover-sound"
+            data-enabled="false"
+          >
+            Enable Enhanced Pointer
+          </button>
+          <span id="pointer-toggle-value" class="sensor-value"
+            >Off (original cursor)</span
+          >
+        </div>
+
+        <div class="sensor-group">
+          <label for="sensor-sensitivity">Pointer Sensitivity</label>
+          <input
+            id="sensor-sensitivity"
+            class="sensor-range js-hover-sound"
+            type="range"
+            min="1"
+            max="10"
+            value="6"
+            data-target="#sensor-sensitivity-value"
+            data-unit="/10"
+          />
+          <span id="sensor-sensitivity-value" class="sensor-value">6/10</span>
+        </div>
+
+        <div class="sensor-group">
+          <label for="sensor-tilt">Sensor Tilt Compensation</label>
+          <input
+            id="sensor-tilt"
+            class="sensor-range js-hover-sound"
+            type="range"
+            min="0"
+            max="30"
+            value="12"
+            data-target="#sensor-tilt-value"
+            data-unit="deg"
+          />
+          <span id="sensor-tilt-value" class="sensor-value">12deg</span>
+        </div>
+
+        <div class="sensor-group">
+          <label for="pointer-size">Pointer Size</label>
+          <input
+            id="pointer-size"
+            class="sensor-range js-hover-sound"
+            type="range"
+            min="70"
+            max="180"
+            value="100"
+            data-target="#pointer-size-value"
+            data-unit="%"
+          />
+          <span id="pointer-size-value" class="sensor-value">100%</span>
+        </div>
+
+        <div class="sensor-group">
+          <label for="pointer-smoothing">Pointer Smoothing</label>
+          <input
+            id="pointer-smoothing"
+            class="sensor-range js-hover-sound"
+            type="range"
+            min="5"
+            max="80"
+            value="35"
+            data-target="#pointer-smoothing-value"
+            data-unit="%"
+          />
+          <span id="pointer-smoothing-value" class="sensor-value">35%</span>
+        </div>
+
+        <div class="sensor-group">
+          <label for="pointer-wobble">Pointer Wobble</label>
+          <input
+            id="pointer-wobble"
+            class="sensor-range js-hover-sound"
+            type="range"
+            min="0"
+            max="25"
+            value="8"
+            data-target="#pointer-wobble-value"
+            data-unit="px"
+          />
+          <span id="pointer-wobble-value" class="sensor-value">8px</span>
+        </div>
+
+        <div class="sensor-group">
+          <label for="pointer-trail">Pointer Trail Glow</label>
+          <input
+            id="pointer-trail"
+            class="sensor-range js-hover-sound"
+            type="range"
+            min="0"
+            max="80"
+            value="35"
+            data-target="#pointer-trail-value"
+            data-unit="%"
+          />
+          <span id="pointer-trail-value" class="sensor-value">35%</span>
+        </div>
+      </div>
+
+      <div class="settings-lab-card card-weather">
+        <h2>Forecast Channel Mode</h2>
+        <p class="card-copy">Pick a scene theme for the menu atmosphere.</p>
+        <div class="weather-pills">
+          <button class="weather-pill active js-hover-sound" data-theme="clear">
+            Clear
+          </button>
+          <button class="weather-pill js-hover-sound" data-theme="cloudy">
+            Cloudy
+          </button>
+          <button class="weather-pill js-hover-sound" data-theme="aurora">
+            Aurora
+          </button>
+        </div>
+        <div class="theme-orb" aria-hidden="true"></div>
+        <button class="forecast-start js-hover-sound">
+          Start Forecast Channel
+        </button>
+        <p class="card-copy rain-note">
+          Starts rain and storm drift until refresh.
+        </p>
+      </div>
+
+      <div class="settings-lab-card card-operations">
+        <h2>Disc Drive Simulator</h2>
+        <p class="card-copy">
+          This does nothing useful, but it looks very Wii.
+        </p>
+        <div class="disc-bay" aria-hidden="true">
+          <div class="disc-core"></div>
+        </div>
+        <button class="disc-action js-hover-sound">Spin-Up Sequence</button>
+      </div>
+
+      <div class="settings-lab-card card-license">
+        <h2>Open Source</h2>
+        <p class="card-copy">Core image-loading helper used in this project:</p>
+        <a
+          class="credits-link-btn direct-link js-hover-sound"
+          href="#"
+          data-url="https://github.com/alexanderdickson/waitForImages/blob/master/README.md"
+        >
+          waitForImages License
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="settings-footer">
+    <div
+      class="back viewchange js-hover-sound"
+      data-view="settings-main"
+      data-transition="fade"
+    ></div>
+  </div>
+</div>

@@ -1,0 +1,345 @@
+<div class="main-menu">
+  <div class="menu-header">
+    <div class="menu-copy">
+      <span class="menu-kicker">Wii.JS</span>
+      <h1 class="menu-title">Home Hub</h1>
+      <p class="menu-subtitle">
+        Jump to services, settings, or social pages from one place.
+      </p>
+    </div>
+
+    <div class="ds-mobile-shell" aria-label="Nintendo DS style launcher">
+      <div class="ds-top-shell">
+        <div class="ds-speaker left" aria-hidden="true"></div>
+        <div class="ds-top-screen">
+          <div class="ds-top-preview" aria-hidden="true">
+            <img class="ds-top-preview-img" src="" alt="" />
+          </div>
+          <p class="ds-brand">dallh2o DS Menu</p>
+          <h2 class="ds-title">Wii Settings</h2>
+          <p class="ds-hint">Swipe channels or use the arrows below.</p>
+        </div>
+        <div class="ds-speaker right" aria-hidden="true"></div>
+      </div>
+
+      <div class="ds-hinge" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+
+      <div class="ds-bottom-shell">
+        <button
+          class="ds-arrow-btn left js-hover-sound"
+          data-dir="-1"
+          aria-label="Previous channel"
+        >
+          &#9664;
+        </button>
+
+        <div class="ds-lower-screen">
+          <div class="ds-selection-dialog" aria-live="polite">
+            <span class="ds-selection-name">Wii Settings</span>
+          </div>
+          <div class="ds-carousel" tabindex="0" aria-label="Channels carousel">
+            <a
+              href="#"
+              class="ds-channel-card viewchange js-hover-sound"
+              data-view="settings-main"
+              data-transition="fade"
+              data-preview="assets/images/settings-icon.png"
+              data-preview-bg="#2e78b7"
+            >
+              <span class="ds-card-kicker">System</span>
+              <div class="ds-card-preview" aria-hidden="true">
+                <img src="assets/images/settings-icon.png" alt="" />
+              </div>
+              <strong>Wii Settings</strong>
+              <span class="ds-card-desc">Customize channels and effects.</span>
+            </a>
+
+            <a
+              href="#"
+              class="ds-channel-card viewchange js-hover-sound"
+              data-view="social"
+              data-transition="fade"
+              data-preview="https://avatars.githubusercontent.com/u/85185929?v=4"
+              data-preview-bg="#ffffff"
+              data-card-bg="#ffffff"
+              data-top-tag="Social"
+            >
+              <span class="ds-card-kicker">Community</span>
+              <div class="ds-card-preview" aria-hidden="true">
+                <img
+                  src="https://avatars.githubusercontent.com/u/85185929?v=4"
+                  alt="LucaCraft89 profile picture"
+                />
+              </div>
+              <strong>Social</strong>
+              <span class="ds-card-desc"
+                >GitHub and socials in one channel.</span
+              >
+            </a>
+
+            <a
+              href="#"
+              class="ds-channel-card direct-link js-hover-sound"
+              data-url="https://dallh2o.com"
+              data-preview="assets/images/channels/proxmox_splash.svg"
+              data-preview-bg="#ffffff"
+            >
+              <span class="ds-card-kicker">Portal</span>
+              <div class="ds-card-preview" aria-hidden="true">
+                <img src="assets/images/channels/proxmox_preview.png" alt="" />
+              </div>
+              <strong>dallh2o.com</strong>
+              <span class="ds-card-desc">Main landing channel.</span>
+            </a>
+
+            <a
+              href="#"
+              class="ds-channel-card direct-link js-hover-sound"
+              data-url="https://hassio.dallh2o.com"
+              data-preview="assets/images/channels/homeassistant.png"
+              data-preview-bg="#18bcf2"
+            >
+              <span class="ds-card-kicker">Automation</span>
+              <div class="ds-card-preview" aria-hidden="true">
+                <img
+                  src="assets/images/channels/homeassistant_preview.png"
+                  alt=""
+                />
+              </div>
+              <strong>Home Assistant</strong>
+              <span class="ds-card-desc">Smart home dashboards.</span>
+            </a>
+
+            <a
+              href="#"
+              class="ds-channel-card direct-link js-hover-sound"
+              data-url="https://dvr1.dallh2o.com"
+              data-preview="assets/images/channels/frigate.svg"
+              data-preview-bg="#ffffff"
+              data-card-bg="#000000"
+            >
+              <span class="ds-card-kicker">Security</span>
+              <div class="ds-card-preview" aria-hidden="true">
+                <img src="assets/images/channels/frigate_preview.png" alt="" />
+              </div>
+              <strong>Frigate</strong>
+              <span class="ds-card-desc">Realtime camera feeds.</span>
+            </a>
+
+            <a
+              href="#"
+              class="ds-channel-card direct-link js-hover-sound"
+              data-url="https://truenas.dallh2o.com"
+              data-preview="assets/images/channels/truenas.webp"
+              data-preview-bg="#000000"
+            >
+              <span class="ds-card-kicker">Storage</span>
+              <div class="ds-card-preview" aria-hidden="true">
+                <img src="assets/images/channels/truenas_preview.png" alt="" />
+              </div>
+              <strong>TrueNAS</strong>
+              <span class="ds-card-desc">Files and dataset management.</span>
+            </a>
+
+            <a
+              href="#"
+              class="ds-channel-card direct-link js-hover-sound"
+              data-url="https://jellyfin.dallh2o.com/"
+              data-preview="assets/images/channels/jellyfin.png"
+              data-preview-bg="#000b25"
+            >
+              <span class="ds-card-kicker">Media</span>
+              <div class="ds-card-preview" aria-hidden="true">
+                <img src="assets/images/channels/jellyfin_preview.png" alt="" />
+              </div>
+              <strong>Jellyfin</strong>
+              <span class="ds-card-desc">Movies and shows library.</span>
+            </a>
+          </div>
+          <div class="ds-carousel-dots" aria-label="Carousel pages"></div>
+        </div>
+
+        <button
+          class="ds-arrow-btn right js-hover-sound"
+          data-dir="1"
+          aria-label="Next channel"
+        >
+          &#9654;
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="top-section">
+    <div class="channels">
+      <div class="col first">
+        <div
+          class="channel-icon occupied with-disc service-dallh2o domain-home-channel"
+        >
+          <div class="disc-slot" aria-hidden="true">
+            <img src="assets/images/channels/disk.png" alt="" />
+          </div>
+          <div class="domain-mark" aria-hidden="true">
+            <span class="base">dallh2o</span><span class="suffix">.com</span>
+          </div>
+          <div
+            class="hover js-hover-sound js-zip-sound"
+            id="1"
+            data-bg="#0a0d13"
+            data-url="https://dallh2o.com:8006"
+            data-splash="domain-home"
+          ></div>
+        </div>
+        <div class="channel-icon occupied service-truenas">
+          <img
+            class="channel-preview"
+            src="assets/images/channels/truenas_preview.png"
+          />
+          <img
+            class="channel-hover-image"
+            src="assets/images/channels/truenas.webp"
+          />
+          <div
+            class="hover js-hover-sound js-zip-sound"
+            id="2"
+            data-img="assets/images/channels/truenas.webp"
+            data-bg="#000000"
+            data-url="https://truenas.dallh2o.com"
+          ></div>
+        </div>
+        <div class="channel-icon occupied service-proxmox">
+          <img
+            class="channel-preview"
+            src="assets/images/channels/proxmox_preview.png"
+          />
+          <img
+            class="channel-hover-image"
+            src="assets/images/channels/proxmox.png"
+          />
+          <div
+            class="hover js-hover-sound js-zip-sound"
+            id="3"
+            data-img="assets/images/channels/proxmox_splash.svg"
+            data-bg="#ffffff"
+            data-url="https://dallh2o.com:8006"
+          ></div>
+        </div>
+      </div>
+
+      <div class="col">
+        <div class="channel-icon occupied service-frigate">
+          <img
+            class="channel-preview"
+            src="assets/images/channels/frigate_preview.png"
+          />
+          <img
+            class="channel-hover-image"
+            src="assets/images/channels/frigate.svg"
+          />
+          <div
+            class="hover js-hover-sound js-zip-sound"
+            id="4"
+            data-img="assets/images/channels/frigate.svg"
+            data-bg="#ffffff"
+            data-url="https://dvr1.dallh2o.com"
+          ></div>
+        </div>
+        <div class="channel-icon blank"><div class="hover" id="5"></div></div>
+        <div class="channel-icon blank"><div class="hover" id="6"></div></div>
+      </div>
+
+      <div class="col">
+        <div class="channel-icon occupied service-homeassistant">
+          <img
+            class="channel-preview"
+            src="assets/images/channels/homeassistant_preview.png"
+          />
+          <img
+            class="channel-hover-image"
+            src="assets/images/channels/homeassistant.png"
+          />
+          <div
+            class="hover js-hover-sound js-zip-sound"
+            id="7"
+            data-img="assets/images/channels/homeassistant.png"
+            data-bg="#18bcf2"
+            data-url="https://hassio.dallh2o.com"
+          ></div>
+        </div>
+        <div class="channel-icon blank"><div class="hover" id="8"></div></div>
+        <div class="channel-icon blank"><div class="hover" id="9"></div></div>
+      </div>
+
+      <div class="col">
+        <div class="channel-icon occupied service-jellyfin">
+          <img
+            class="channel-preview"
+            src="assets/images/channels/jellyfin_preview.png"
+          />
+          <img
+            class="channel-hover-image"
+            src="assets/images/channels/jellyfin.png"
+          />
+          <div
+            class="hover js-hover-sound js-zip-sound"
+            id="10"
+            data-img="assets/images/channels/jellyfin.png"
+            data-bg="#000b25"
+            data-url="https://jellyfin.dallh2o.com/"
+          ></div>
+        </div>
+        <div class="channel-icon blank"><div class="hover" id="12"></div></div>
+        <div class="channel-icon blank"><div class="hover" id="12"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-section">
+    <div class="bottom-title"></div>
+
+    <div class="left-button-container">
+      <div class="left-button"></div>
+      <div
+        class="wii-button corner-button viewchange js-hover-sound"
+        data-view="settings-main"
+        data-transition="fade"
+      ></div>
+    </div>
+
+    <div class="date"></div>
+
+    <div class="right-button-container">
+      <div class="right-button"></div>
+      <div
+        class="mail-button corner-button viewchange social-link-button js-hover-sound"
+        data-view="social"
+        data-transition="fade"
+      ></div>
+    </div>
+  </div>
+</div>
+
+<div class="splash-screen"></div>
+
+<div class="splash-bar">
+  <div class="splash-buttons">
+    <a href="#" class="btn menu-btn js-hover-sound">dallh2o Menu</a>
+    <a href="#" class="btn start-btn js-hover-sound">Start</a>
+  </div>
+</div>
+
+<div class="border-topleft border"></div>
+<div class="border-topright border"></div>
+<div class="border-bottomleft border"></div>
+<div class="border-bottomright border"></div>
+
+<div class="screen-message">
+  <p>
+    It has been detected that your screen resolution may not be compatible with
+    this project. This project is very experiental and as a result, does not
+    scale to some smaller screens. If you're alright with the layout looking a
+    little off, click anywhere to close this message.
+  </p>
+</div>
