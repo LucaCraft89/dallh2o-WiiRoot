@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="refresh" content="8; url=/" />
+    <title>404 - Wii System Error</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #cfd8e3;
+        --bg2: #e7eef6;
+        --panel: rgba(245, 250, 255, 0.92);
+        --panel-border: rgba(60, 98, 130, 0.25);
+        --text: #17334a;
+        --muted: #5f7489;
+        --blue: #4aa3df;
+        --blue-dark: #2b79b4;
+        --shadow: 0 22px 60px rgba(25, 45, 64, 0.18);
+      }
+
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+      }
+
+      body {
+        display: grid;
+        place-items: center;
+        font-family: Arial, Helvetica, sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(
+            circle at top,
+            rgba(255, 255, 255, 0.85),
+            transparent 38%
+          ),
+          linear-gradient(180deg, #dbe5ef 0%, #c7d4e1 100%);
+        overflow: hidden;
+      }
+
+      body::before,
+      body::after {
+        content: "";
+        position: fixed;
+        inset: auto;
+        border-radius: 50%;
+        pointer-events: none;
+        filter: blur(12px);
+        opacity: 0.5;
+      }
+
+      body::before {
+        width: 26rem;
+        height: 26rem;
+        left: -8rem;
+        top: -8rem;
+        background: rgba(74, 163, 223, 0.3);
+      }
+
+      body::after {
+        width: 22rem;
+        height: 22rem;
+        right: -6rem;
+        bottom: -6rem;
+        background: rgba(43, 121, 180, 0.18);
+      }
+
+      .card {
+        width: min(92vw, 620px);
+        border-radius: 28px;
+        background: var(--panel);
+        border: 1px solid var(--panel-border);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+        backdrop-filter: blur(12px);
+      }
+
+      .header {
+        padding: 22px 24px 10px;
+        background:
+          linear-gradient(
+            180deg,
+            rgba(255, 255, 255, 0.9),
+            rgba(234, 244, 252, 0.96)
+          ),
+          linear-gradient(135deg, rgba(74, 163, 223, 0.18), transparent 55%);
+        border-bottom: 1px solid rgba(60, 98, 130, 0.12);
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        color: var(--blue-dark);
+      }
+
+      .brand::before {
+        content: "";
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: linear-gradient(180deg, #78c8f4, #2f81bf);
+        box-shadow: 0 0 0 4px rgba(74, 163, 223, 0.12);
+      }
+
+      h1 {
+        margin: 14px 0 8px;
+        font-size: clamp(2rem, 6vw, 3.25rem);
+        line-height: 0.95;
+        letter-spacing: -0.04em;
+      }
+
+      .subtitle {
+        margin: 0;
+        color: var(--muted);
+        font-size: 1rem;
+        line-height: 1.5;
+        max-width: 44ch;
+      }
+
+      .body {
+        display: grid;
+        gap: 18px;
+        padding: 22px 24px 24px;
+      }
+
+      .ds-panel {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 16px;
+        align-items: center;
+        padding: 18px;
+        border-radius: 22px;
+        background:
+          radial-gradient(
+            circle at 20% 20%,
+            rgba(255, 255, 255, 0.7),
+            transparent 38%
+          ),
+          linear-gradient(180deg, #eef7fd 0%, #d5e7f4 100%);
+        border: 1px solid rgba(74, 163, 223, 0.18);
+      }
+
+      .message {
+        margin: 0;
+        font-size: 1.02rem;
+        line-height: 1.6;
+      }
+
+      .message strong {
+        color: var(--blue-dark);
+      }
+
+      .timer {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 86px;
+        padding: 12px 16px;
+        border-radius: 999px;
+        background: linear-gradient(180deg, #ffffff, #dff1fc);
+        border: 1px solid rgba(74, 163, 223, 0.3);
+        color: var(--blue-dark);
+        font-weight: 700;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      }
+
+      .actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .button {
+        appearance: none;
+        border: 0;
+        border-radius: 999px;
+        padding: 12px 18px;
+        font: inherit;
+        font-weight: 700;
+        text-decoration: none;
+        cursor: pointer;
+        transition:
+          transform 160ms ease,
+          box-shadow 160ms ease,
+          background 160ms ease;
+      }
+
+      .button.primary {
+        background: linear-gradient(180deg, #63baf0, #2d80bc);
+        color: white;
+        box-shadow: 0 10px 24px rgba(45, 128, 188, 0.28);
+      }
+
+      .button.secondary {
+        background: rgba(255, 255, 255, 0.86);
+        color: var(--text);
+        border: 1px solid rgba(60, 98, 130, 0.16);
+      }
+
+      .button:hover,
+      .button:focus-visible {
+        transform: translateY(-1px);
+      }
+
+      .footer {
+        padding: 0 24px 22px;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      .glow {
+        display: inline-block;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        margin-right: 8px;
+        background: #4aa3df;
+        box-shadow: 0 0 0 6px rgba(74, 163, 223, 0.12);
+        vertical-align: middle;
+      }
+
+      @media (max-width: 560px) {
+        .card {
+          border-radius: 20px;
+        }
+
+        .header,
+        .body,
+        .footer {
+          padding-left: 18px;
+          padding-right: 18px;
+        }
+
+        .ds-panel {
+          grid-template-columns: 1fr;
+        }
+
+        .timer {
+          justify-self: start;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card" role="main" aria-labelledby="error-title">
+      <header class="header">
+        <p class="brand">Wii System Notice</p>
+        <h1 id="error-title">404</h1>
+        <p class="subtitle">
+          This channel could not be found. The system will return you to the
+          root menu automatically.
+        </p>
+      </header>
+
+      <section class="body">
+        <div class="ds-panel" aria-live="polite">
+          <p class="message">
+            <strong>Oops!</strong> The requested page is missing or has moved.
+            Please wait while we take you back to the root domain.
+          </p>
+          <div class="timer" id="countdown">8s</div>
+        </div>
+
+        <div class="actions">
+          <a class="button primary" href="/">Return Now</a>
+          <a class="button secondary" href="/index.html">Open Home</a>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span class="glow" aria-hidden="true"></span>
+        Redirecting to the root domain in a few seconds.
+      </footer>
+    </main>
+
+    <script>
+      (function () {
+        var countdownElement = document.getElementById("countdown");
+        var remainingSeconds = 8;
+        var targetUrl = "/";
+
+        function updateCountdown() {
+          if (countdownElement) {
+            countdownElement.textContent = remainingSeconds + "s";
+          }
+
+          if (remainingSeconds <= 0) {
+            window.location.replace(targetUrl);
+            return;
+          }
+
+          remainingSeconds -= 1;
+          window.setTimeout(updateCountdown, 1000);
+        }
+
+        window.setTimeout(updateCountdown, 1000);
+      })();
+    </script>
+  </body>
+</html>
