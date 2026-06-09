@@ -533,6 +533,11 @@ body.channel-splash {
   background-color: #000b25;
 }
 
+.service-arcane .channel-preview,
+.service-arcane .channel-hover-image {
+  background-color: #000000;
+}
+
 .service-dallh2o {
   background: none;
 }

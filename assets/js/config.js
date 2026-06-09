@@ -41,6 +41,7 @@
         "dvr1.dallh2o.com",
         "hassio.dallh2o.com",
         "jellyfin.dallh2o.com",
+        "arcane.dallh2o.com",
         "github.com",
         "www.instagram.com",
         "instagram.com",
