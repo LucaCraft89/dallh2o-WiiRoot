@@ -63,6 +63,32 @@
       }
     }
 
+    if (viewName === "social") {
+      // When entering the social view, initialize the profile splash so the
+      // Start button has a selected channel URL without requiring the user
+      // to click the hover element first.
+      var profileHover = $(".social-profile-channel .hover").first();
+      if (profileHover.length && typeof WiiApp.splash.applySplashFromChannelElement === "function") {
+        var centerX = profileHover.offset().left + profileHover.width() / 2;
+        var centerY = profileHover.offset().top + profileHover.height() / 2;
+
+        $(config.mainMenuSelector).css({
+          "transform-origin": centerX + "px " + centerY + "px 0px",
+        });
+
+        WiiApp.splash.applySplashFromChannelElement(profileHover);
+
+        $(config.mainMenuSelector).addClass(config.bodyChannelSplashClass);
+        $("body").addClass(config.bodyChannelSplashClass);
+
+        // Mirror the behaviour from openChannelSplash to ensure the UI
+        // transition state is consistent.
+        WiiApp.utils.delay(function () {
+          $("body").removeClass(config.splashSwitchClass);
+        }, 900);
+      }
+    }
+
     if (
       viewName === "settings-main" ||
       viewName === "settings-credits" ||

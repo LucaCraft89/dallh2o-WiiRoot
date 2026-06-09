@@ -37,6 +37,7 @@
       allowedProtocols: ["http:", "https:"],
       allowedHosts: [
         "dallh2o.com",
+        "link.dallh2o.com",
         "truenas.dallh2o.com",
         "dvr1.dallh2o.com",
         "hassio.dallh2o.com",
