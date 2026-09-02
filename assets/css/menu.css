@@ -1328,11 +1328,55 @@ body.channel-splash {
   filter: saturate(0.7);
 }
 
+/* channel "connected" LED, shown on both the desktop channel grid and the
+   DS carousel cards; status is a best-effort favicon ping, see main.js */
+.channel-status-dot {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #8a97a6;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.55);
+  z-index: 5;
+  pointer-events: none;
+  transition:
+    background-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.channel-status-dot[data-status="checking"] {
+  animation: channel-status-pulse 1.1s ease-in-out infinite;
+}
+
+.channel-status-dot[data-status="online"] {
+  background: #3ddc84;
+  box-shadow:
+    0 0 0 2px rgba(255, 255, 255, 0.7),
+    0 0 6px rgba(61, 220, 132, 0.75);
+}
+
+.channel-status-dot[data-status="offline"] {
+  background: #e6534a;
+}
+
+@keyframes channel-status-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
 @media only screen and (max-width: 900px), (pointer: coarse) {
   body,
   html {
     overflow-y: auto;
     overflow-x: hidden;
+    overscroll-behavior-y: contain;
   }
 
   .main-menu {
@@ -1638,6 +1682,7 @@ body.channel-splash {
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
     touch-action: pan-x;
+    overscroll-behavior: contain;
     padding: 0 14px 4px;
   }
 
@@ -1654,6 +1699,7 @@ body.channel-splash {
   }
 
   .ds-channel-card {
+    position: relative;
     flex: 0 0 38%;
     aspect-ratio: 1 / 1;
     min-height: 0;
@@ -1725,6 +1771,29 @@ body.channel-splash {
     display: none;
   }
 
+  /* the centered card gets its title back as a small overlay label so a
+     channel can be identified without waiting for the top-screen crossfade */
+  .ds-channel-card.is-active strong {
+    display: block;
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    margin: 0;
+    padding: 4px 8px;
+    border-radius: 10px;
+    background: rgba(10, 22, 36, 0.58);
+    backdrop-filter: blur(2px);
+    color: #f4fbff;
+    font-size: 12px;
+    line-height: 1.15;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    pointer-events: none;
+  }
+
   .ds-channel-card.is-active {
     transform: translateY(-6px) scale(1);
     opacity: 1;
@@ -1794,6 +1863,31 @@ body.channel-splash {
 
   .ds-arrow-btn:active {
     transform: translateY(1px);
+  }
+
+  /* Black DSi shell option — real hardware colors, screen content is
+     unchanged since a DSi's screens look the same in either case color. */
+  body.dsi-shell-black .ds-top-shell,
+  body.dsi-shell-black .ds-bottom-shell {
+    border-color: #05070a;
+    background: linear-gradient(170deg, #2b2f36 0%, #17191d 48%, #0b0c0e 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.08),
+      0 14px 26px rgba(0, 0, 0, 0.45);
+  }
+
+  body.dsi-shell-black .ds-hinge {
+    background: linear-gradient(180deg, #2c2f34 0%, #16181b 100%);
+  }
+
+  body.dsi-shell-black .ds-hinge span {
+    background: rgba(0, 0, 0, 0.5);
+  }
+
+  body.dsi-shell-black .ds-arrow-btn {
+    border-color: #14161a;
+    background: linear-gradient(180deg, #33373d 0%, #1b1d21 100%);
+    color: #e7edf3;
   }
 
   .top-section {

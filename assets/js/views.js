@@ -101,6 +101,10 @@
       }, 300);
     }
 
+    if (viewName === "settings-main" && WiiApp.shell) {
+      WiiApp.shell.updateToggleUi($(".settings-main-dsi"));
+    }
+
     if (viewName === "licenses-temp" && WiiApp.pointer) {
       WiiApp.pointer.bindControls($(".settings-lab"));
     }
@@ -165,6 +169,9 @@
 
     $("body").on("click", ".viewchange", function (event) {
       event.preventDefault();
+      if (WiiApp.haptics) {
+        WiiApp.haptics.tap();
+      }
       var viewName = $(this).data("view");
       var transitionName = $(this).data("transition");
       changeView(viewName, transitionName);

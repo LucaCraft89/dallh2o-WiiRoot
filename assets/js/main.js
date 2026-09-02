@@ -337,10 +337,223 @@
     };
   }
 
+  var shellStorageKey = "wii-dsi-shell-v1";
+
+  function createShellController() {
+    var shellValue = "white";
+
+    function loadShellPreference() {
+      try {
+        var stored = global.localStorage.getItem(shellStorageKey);
+        return stored === "black" ? "black" : "white";
+      } catch (error) {
+        return "white";
+      }
+    }
+
+    function saveShellPreference(value) {
+      try {
+        global.localStorage.setItem(shellStorageKey, value);
+      } catch (error) {
+        return;
+      }
+    }
+
+    function applyShell(value) {
+      shellValue = value === "black" ? "black" : "white";
+      document.body.classList.toggle("dsi-shell-black", shellValue === "black");
+    }
+
+    function updateToggleUi(viewRoot) {
+      var scope = viewRoot && viewRoot.length ? viewRoot : $(document);
+      var button = scope.find(".js-shell-toggle");
+      if (!button.length) {
+        return;
+      }
+
+      button.attr("data-shell-value", shellValue);
+      button
+        .find(".js-shell-toggle-label")
+        .text(
+          shellValue === "white"
+            ? "Switch to Black DSi"
+            : "Switch to White DSi",
+        );
+    }
+
+    function toggle(viewRoot) {
+      applyShell(shellValue === "white" ? "black" : "white");
+      saveShellPreference(shellValue);
+      updateToggleUi(viewRoot);
+    }
+
+    function initialize() {
+      applyShell(loadShellPreference());
+    }
+
+    return {
+      initialize: initialize,
+      toggle: toggle,
+      updateToggleUi: updateToggleUi,
+    };
+  }
+
+  function triggerHaptic(durationMs) {
+    if (!global.matchMedia || !global.matchMedia("(pointer:coarse)").matches) {
+      return;
+    }
+    if (typeof navigator.vibrate !== "function") {
+      return;
+    }
+    try {
+      navigator.vibrate(durationMs);
+    } catch (error) {
+      return;
+    }
+  }
+
+  var channelStatusCache = {};
+
+  function getUrlOrigin(urlValue) {
+    try {
+      return new URL(urlValue, global.location.origin).origin;
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function pingChannelOrigin(originUrl, onResult) {
+    if (channelStatusCache[originUrl]) {
+      onResult(channelStatusCache[originUrl]);
+      return;
+    }
+
+    var settled = false;
+    var probe = new Image();
+    var timer = setTimeout(function () {
+      settle("unknown");
+    }, 4000);
+
+    function settle(status) {
+      if (settled) {
+        return;
+      }
+      settled = true;
+      clearTimeout(timer);
+      channelStatusCache[originUrl] = status;
+      onResult(status);
+    }
+
+    // ponytail: an <img> load/error is a reachability heuristic, not a real
+    // health check - a service that 404s its favicon still reads "offline".
+    // Upgrade path: a tiny status endpoint per service if this gets noisy.
+    probe.onload = function () {
+      settle("online");
+    };
+    probe.onerror = function () {
+      settle("offline");
+    };
+    probe.src = originUrl + "/favicon.ico?_=" + Date.now();
+  }
+
+  function refreshChannelStatus() {
+    $(".ds-channel-card.direct-link[data-url], .channel-icon.occupied > .hover[data-url]").each(
+      function () {
+        var element = $(this);
+        var tile = element.hasClass("ds-channel-card")
+          ? element
+          : element.closest(".channel-icon");
+        if (!tile.length) {
+          return;
+        }
+
+        var origin = getUrlOrigin(element.attr("data-url"));
+        if (!origin) {
+          return;
+        }
+
+        var dot = tile.children(".channel-status-dot");
+        if (!dot.length) {
+          dot = $(
+            '<span class="channel-status-dot" aria-hidden="true"></span>',
+          );
+          tile.append(dot);
+        }
+        dot.attr("data-status", "checking");
+
+        pingChannelOrigin(origin, function (status) {
+          dot.attr("data-status", status);
+        });
+      },
+    );
+  }
+
+  function buildDsCardMarkup(channel) {
+    var cardBgAttr = channel.cardBg
+      ? ' data-card-bg="' + channel.cardBg + '"'
+      : "";
+
+    return (
+      '<a href="#" class="ds-channel-card direct-link js-hover-sound"' +
+      ' data-url="' +
+      channel.url +
+      '"' +
+      ' data-preview="' +
+      channel.topPreview +
+      '"' +
+      ' data-preview-bg="' +
+      channel.previewBg +
+      '"' +
+      cardBgAttr +
+      ">" +
+      '<span class="ds-card-kicker">' +
+      channel.kicker +
+      "</span>" +
+      '<div class="ds-card-preview" aria-hidden="true"><img src="' +
+      channel.thumb +
+      '" alt="" /></div>' +
+      "<strong>" +
+      channel.title +
+      "</strong>" +
+      '<span class="ds-card-desc">' +
+      channel.desc +
+      "</span>" +
+      "</a>"
+    );
+  }
+
+  function renderDsChannels() {
+    var carousel = $(".ds-carousel").first();
+    if (!carousel.length || !config.channels || carousel.data("_channelsRendered")) {
+      return;
+    }
+
+    var markup = "";
+    for (var index = 0; index < config.channels.length; index += 1) {
+      markup += buildDsCardMarkup(config.channels[index]);
+    }
+
+    carousel.append(markup);
+    carousel.data("_channelsRendered", true);
+  }
+
   var pointerController = createPointerController();
   var forecastController = createForecastController();
+  var shellController = createShellController();
   WiiApp.pointer = pointerController;
   WiiApp.forecast = forecastController;
+  WiiApp.shell = shellController;
+  WiiApp.haptics = {
+    tap: function () {
+      triggerHaptic(12);
+    },
+    nudge: function () {
+      triggerHaptic(6);
+    },
+  };
+  WiiApp.channelStatus = {
+    refresh: refreshChannelStatus,
+  };
 
   WiiApp.utils = {
     delay: (function () {
@@ -908,9 +1121,17 @@
     $("body").on("click", ".direct-link", function (event) {
       event.preventDefault();
       WiiApp.audio.select();
+      WiiApp.haptics.tap();
 
       var targetUrl = $(this).data("url");
       WiiApp.utils.navigateTo(targetUrl);
+    });
+
+    $("body").on("click", ".js-shell-toggle", function (event) {
+      event.preventDefault();
+      WiiApp.audio.select();
+      WiiApp.haptics.tap();
+      WiiApp.shell.toggle($(this).closest(".settings-main-dsi"));
     });
 
     $("body").on("click", ".menu-btn", function (event) {
@@ -1053,6 +1274,7 @@
     $("body").on("click", ".ds-arrow-btn", function (event) {
       event.preventDefault();
       WiiApp.audio.select();
+      WiiApp.haptics.nudge();
 
       var direction = Number($(this).data("dir")) || 1;
       var carousel = $(this).closest(".ds-bottom-shell").find(".ds-carousel");
@@ -1107,6 +1329,7 @@
 
     $("body").on("click", ".ds-dot", function (event) {
       event.preventDefault();
+      WiiApp.haptics.nudge();
       var dot = $(this);
       var cardIndex = Number(dot.data("index"));
       var carousel = dot.closest(".ds-lower-screen").find(".ds-carousel");
@@ -1124,6 +1347,7 @@
 
   WiiApp.mobileDs = {
     syncPreview: function () {
+      renderDsChannels();
       var carousel = $(".ds-carousel").first();
       if (!carousel.length) {
         return;
@@ -1137,10 +1361,12 @@
       syncDsTopScreenFromCarousel(carousel);
       // Ensure scroll event is firing properly by updating visuals
       updateCarouselVisuals(carousel.get(0));
+      refreshChannelStatus();
     },
   };
 
   $(document).ready(function () {
+    shellController.initialize();
     pointerController.initialize();
     forecastController.initialize();
     wireUiEvents();

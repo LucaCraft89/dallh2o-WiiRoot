@@ -184,7 +184,7 @@ Mobile optimized for touch devices with pointer coarse support.
 
 ## Credits
 
-**Original Project**: [Wii.JS](https://github.com/LucaCraft89/Wii.JS) by LucaCraft89
+**Original Project**: [Wii.JS](https://github.com/andrewplus/Wii.JS) by andrewplus
 
 This project is based on the excellent Wii.JS start page framework and has been customized with:
 - Enhanced mobile DS-style dual-screen carousel interface
