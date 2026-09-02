@@ -13,6 +13,7 @@
 .app {
   width: 100vw;
   height: 100vh;
+  height: 100dvh; /* keeps content from jumping when mobile browser chrome shows/hides */
   background-color: #e5e8ec;
   display: block;
 }
@@ -132,6 +133,7 @@ body.forecast-rain-active .app {
   background-color: black;
   width: 100vw;
   height: 100vh;
+  height: 100dvh;
   z-index: 999999999;
   top: 100vh;
   opacity: 0;

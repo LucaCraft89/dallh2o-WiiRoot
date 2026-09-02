@@ -97,6 +97,7 @@ body.channel-splash {
   background-color: lightgrey;
   width: 100%;
   height: 100vh;
+  height: 100dvh;
 }
 
 .main-menu.channel-splash {
@@ -1336,6 +1337,7 @@ body.channel-splash {
 
   .main-menu {
     min-height: 100vh;
+    min-height: 100dvh;
     height: auto;
   }
 
@@ -1350,6 +1352,7 @@ body.channel-splash {
 
   .menu-header {
     min-height: 100vh;
+    min-height: 100dvh;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -1634,6 +1637,7 @@ body.channel-splash {
     scroll-behavior: smooth;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
+    touch-action: pan-x;
     padding: 0 14px 4px;
   }
 
@@ -1741,26 +1745,6 @@ body.channel-splash {
     transform: translateY(0) scale(0.86);
     opacity: 0.5;
     filter: saturate(0.7);
-  }
-
-  .ds-channel-card strong {
-    font-size: clamp(20px, 5.7vw, 30px);
-    line-height: 1;
-    margin-bottom: 6px;
-  }
-
-  .ds-card-desc {
-    font-size: 13px;
-    line-height: 1.25;
-    color: #3a5d7d;
-  }
-
-  .ds-channel-card .ds-card-kicker {
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    font-size: 11px;
-    margin-bottom: 8px;
-    color: #5a86aa;
   }
 
   .ds-carousel-dots {
